@@ -23,6 +23,7 @@ LANGUAGE = {
 
     '#': TokenType.hashtag_token,
     ',': TokenType.coma_token,
+    ':': TokenType.two_points_token,
 
     # palabras reservadas
     'if': TokenType.if_token,
@@ -47,7 +48,18 @@ LANGUAGE = {
     'roar': TokenType.roar_token,
     'say': TokenType.say_token,
 
-    # percepciones / constantes
+    # funciones reservadas
+    'see': TokenType.see_token,
+    'name': TokenType.name_token,
+
+    # constantes
+    'NONE': TokenType.constant_none_token,
+    'GROUND': TokenType.constant_ground_token,
+    'OBJECT': TokenType.constant_object_token,
+    'ALLY': TokenType.constant_ally_token,
+    'ENEMY': TokenType.constant_enemy_token,
+
+    # percepciones 
     'age': TokenType.age_token,
     'species': TokenType.species_token,
     'x': TokenType.x_token,
@@ -83,5 +95,6 @@ LANGUAGE = {
     'regen': TokenType.regen_token,
 
     # objetos
-    'object': TokenType.object_token,
+    'object': TokenType.object_token
+
 }

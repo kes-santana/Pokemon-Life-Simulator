@@ -56,6 +56,7 @@ class Lexer:
         while self.current_index < len(line) and line[self.current_index].isspace():
             self._advance()
 
+        # todo ver si aqui loq se deberia hacer es lanzar except
         if self.current_index >= len(line):
             return
 
@@ -82,7 +83,7 @@ class Lexer:
                 # ver si es espacio en blanco (espacios, tabs, etc.)
                 if c.isspace():
                     if word != "":
-                        token_type = self._get_keyword(word, TokenType.identifer_token)
+                        token_type = self._get_keyword(word, TokenType.identifier_token)
                         self._emit(word, token_type, word_start)
                         word = ""
                     self._advance()
@@ -96,7 +97,7 @@ class Lexer:
                 # ver si es un string
                 if c in ('\'', '\"'):
                     if word != "":
-                        token_type = self._get_keyword(word, TokenType.identifer_token)
+                        token_type = self._get_keyword(word, TokenType.identifier_token)
                         self._emit(word, token_type, word_start)
                         word = ""
                     self._tokenize_string(line, c, self.current_index)
@@ -113,7 +114,7 @@ class Lexer:
                         continue
 
                 # ver si es un label
-                if c == ":" and word != "":
+                if c == ":" and word != "": #and self.current_index - len(word) == 1:
                     self._emit(word, TokenType.label_token, word_start)
                     self._advance()
                     word = ""
@@ -129,7 +130,7 @@ class Lexer:
 
                 # ver si es un simbolo o un comentario
                 if word != "":
-                    token_type = self._get_keyword(word, TokenType.identifer_token)
+                    token_type = self._get_keyword(word, TokenType.identifier_token)
                     self._emit(word, token_type, word_start)
                     word = ""
 
@@ -157,14 +158,15 @@ class Lexer:
                     continue
 
             if word != "":
-                token_type = self._get_keyword(word, TokenType.identifer_token)
+                token_type = self._get_keyword(word, TokenType.identifier_token)
                 self._emit(word, token_type, word_start)
                 word = ""
 
             self._emit("\n", TokenType.end_exp_token, self.current_index)
             self.current_line += 1
 
-        return self.tokens
+        
+        return self.tokens + [MyToken('$', TokenType.end_code, self.current_line + 1, 1)]
 
 
 if __name__ == "__main__":
