@@ -1,8 +1,9 @@
-from my_token import MyToken
-from token_type import TokenType
-from lexer_error import LexerError
-from language import LANGUAGE
 
+from compiler.lexer.lexer_error import LexerError
+from compiler.lexer.my_token import MyToken
+from compiler.lexer.location import Location
+from compiler.lexer.token_type import TokenType
+from compiler.lexer.language import LANGUAGE
 
 class Lexer:
     def __init__(self, code: str):
@@ -19,7 +20,8 @@ class Lexer:
         return LANGUAGE.get(word, default)
 
     def _emit(self, value: str, token_type: TokenType, column: int) -> None:
-        self.tokens.append(MyToken(value=value, token_type=token_type, line=self.current_line, column=column))
+        location = Location(line=self.current_line, column=column + 1)
+        self.tokens.append(MyToken(value=value, token_type=token_type, location=location))
 
     def _tokenize_number(self, line: str, start: int):
         num = ""
@@ -166,7 +168,7 @@ class Lexer:
             self.current_line += 1
 
         
-        return self.tokens + [MyToken('$', TokenType.end_code, self.current_line + 1, 1)]
+        return self.tokens.append(MyToken('$', TokenType.end_code, Location(self.current_line, 1)))
 
 
 if __name__ == "__main__":

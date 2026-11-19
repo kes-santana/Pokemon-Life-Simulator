@@ -1,4 +1,7 @@
-from my_token import MyToken
+
+
+
+from compiler.lexer.my_token import MyToken
 
 
 class LexerError(Exception):
