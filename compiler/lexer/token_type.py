@@ -18,6 +18,8 @@ class TokenType(Enum):
     asign_token = 'asign_token'
     open_parentesis_token = 'open_parentesis_token'
     close_parentesis_token = 'close_parentesis_token'
+    open_corchete_token = 'open_corchete_token'
+    close_corchete_token = 'close_corchete_token'
 
     # comparadores
     less_token = 'less_token'
@@ -37,62 +39,18 @@ class TokenType(Enum):
     and_token = 'and_token'
     or_token = 'or_token'
     not_token = 'not_token'
-    
-    # cabecera de criaturas
-    creature_token = 'creature_token'
-    faction_token = 'faction_token' 
-    health_token = 'health_token'
-    vision_token = 'vision_token'
-    lifespan_token = 'lifespan_token'
 
     # acciones
-    wait_token = 'wait_token'
-    move_token = 'move_token'
-    attack_token = 'attack_token'
-    consume_token = 'consume_token'
-    reproduce_token = 'reproduce_token'
-    roar_token = 'roar_token'
-    say_token = 'say_token'
+    action_token = 'action_token'
 
     # funciones reservadas
-    see_token = 'see_token'
-    name_token = 'name_token'
+    function_token = 'function_token'
 
     # constantes
-    constant_none_token = 'constant_none_token'
-    constant_ground_token = 'constant_ground_token'
-    constant_object_token = 'constant_object_token'
-    constant_ally_token = 'constant_ally_token'
-    constant_enemy_token = 'constant_enemy_token'
+    constant_token = 'constant_token'
 
     # percepciones
-    age_token = 'age_token'
-    species_token = 'species_token'
-    x_token = 'x_token'
-    y_token = 'y_token'
-    terrain_here_token = 'terrain_here_token'
-    reserve_here_token = 'reserve_here_token'
-    width_token = 'width_token'
-    height_token = 'height_token'
-    tick_token = 'tick_token'
-    total_creatures_token = 'total_creatures_token'
-    total_allies_token = 'total_allies_token'
-    total_enemies_token = 'total_enemies_token'
-    random_token = 'random_token'
-    allies_near_token = 'allies_near_token'
-    enemies_near_token = 'enemies_near_token'
-    objects_near_token = 'objects_near_token'
-    enemy_dist_token = 'enemy_dist_token'
-    enemy_dx_token = 'enemy_dx_token'
-    enemy_dy_token = 'enemy_dy_token'
-    ally_dist_token = 'ally_dist_token'
-    ally_dx_token = 'ally_dx_token'
-    ally_dy_token = 'ally_dy_token'
-    object_dist_token = 'object_dist_token'
-    object_dx_token = 'object_dx_token'
-    object_dy_token = 'object_dy_token'
-    roars_near_token = 'roars_near_token'
-    last_roar_token = 'last_roar_token'
+    perception_token = 'perception_token'
 
     # terrenos
     terrain_token = 'terrain_token'
