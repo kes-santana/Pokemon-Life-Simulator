@@ -1,0 +1,5 @@
+CREATURE = 'creature'
+FACTION = 'faction'
+HEALTH = 'health'
+VISION = 'vision'
+LIFESPAN = 'lifespan'
