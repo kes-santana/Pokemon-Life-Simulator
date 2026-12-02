@@ -23,7 +23,6 @@ LANGUAGE = {
 
     '#': TokenType.hashtag_token,
     ',': TokenType.coma_token,
-    ':': TokenType.two_points_token,
     '{': TokenType.open_corchete_token,
     '}': TokenType.close_corchete_token,
 

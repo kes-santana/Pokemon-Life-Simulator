@@ -1,4 +1,5 @@
 from compiler.parser.import_script import *
+from compiler.parser.parser_error import ParserError
 
 
 class Parser:
@@ -6,6 +7,7 @@ class Parser:
         self.tokens = tokens
         self.current_index = 0
         self.current_token = tokens[0]
+        self.parser_error = ParserError()
 
         self.header_nodes = {CREATURE: [HeaderCreatureNode, TokenType.identifier_token],
                             FACTION: [HeaderFactionNode, TokenType.identifier_token],
@@ -34,48 +36,55 @@ class Parser:
     def parse_program(self) -> ASTNode:
         global_scope = Scope(None)
         header_node = self._parse_header(global_scope) #-> HeaderNode
-        body_node = self._parse_body(global_scope)
-        if self.current_token.token_type != TokenType.end_code:
-            raise Exception #todo
+        self._verify_head(header_node)
+        
+        if self.current_token.token_type != TokenType.label_token or self.current_token.value != "start": #todo revisar
+            self.parser_error.sintax_exception(actual_token=self.current_token, expected='label expression')
+        
+        body_node = self._parse_body(global_scope) #-> BodyNode
+        if self.current_token.token_type != TokenType.end_code_token: #todo revisar
+            self.parser_error.sintax_exception(actual_token=self.current_token, expected='valid expression')
         return ProgramNode(header_node, body_node, Location(1, 1), global_scope)
-
+    
     def _parse_header(self, scope: Scope) -> ASTNode:
         header_nodes = []
-        while self.current_token.token_type != TokenType.label_token: #todo ver si hay que agregar end_code como con pq sino se rompe por el ultimpo else
-
-            if self.current_token.value in self.header_nodes:
+        while self.current_token.token_type != TokenType.label_token:
+            if self.current_token.token_type in (TokenType.end_exp_token, TokenType.hashtag_token):
+                self._advance()
+            
+            elif self.current_token.value in self.header_nodes:
                 node_type, next_token_type_requeriment = self.header_nodes[self.current_token.value]
                 node_location = self.current_token.location
                 self._advance()
                 if self.current_token.token_type == next_token_type_requeriment:
+                    
                     header_nodes.append(
                         node_type(self.current_token.value, node_location, scope))
                     self._advance()
-                else: 
-                    raise Exception #TODO: Programar los errores de parser(semantica)
-
-            elif self.current_token.token_type == TokenType.end_exp_token:
-                self._advance()
-            
-            else:
-                raise Exception
+                else:   #TODO: revisar
+                    self.parser_error.sintax_exception(self.current_token, f'se necesita un {next_token_type_requeriment.value}')
+           
+            else:   #TODO: revisar
+                break
+                # self.parser_error.sintax_exception(self.current_token, f'se necesita un campo correspondiente\
+                #                                          a la cabecera')
             
         return HeaderNode(header_nodes, Location(1, 1), scope) #todo ver aqui si el location funciona
     
     def _parse_body(self, scope):
         body_nodes = []
-        body_location = self.current_token.location #todo ver si esto coge el location del label START:
+        body_location = self.current_token.location
 
-        while self.current_token.token_type != TokenType.end_code:
-            if self.current_token.token_type == TokenType.end_exp_token:
+        while self.current_token.token_type != TokenType.end_code_token:
+            if self.current_token.token_type in (TokenType.end_exp_token, TokenType.hashtag_token):
                 self._advance()
-
+            
             elif self.current_token.token_type == TokenType.label_token:
-                body_nodes.append(LabelNode(self.current_token.value, self.current_token.location, scope=scope))
+                instruction_number = len(body_nodes) - 1
+                body_nodes.append(LabelNode(self.current_token.value, instruction_number, self.current_token.location, scope=scope))
                 self._advance()
             
             elif self.current_token.token_type == TokenType.identifier_token:
-               #creo que ya lo puedo quitar  # TODO: llamar a parser_asigment
                 asigment_node = self._parse_asigment(scope)
                 body_nodes.append(asigment_node)
                 self._advance()
@@ -104,40 +113,38 @@ class Parser:
         name_var = self.current_token.value
         self._advance()
         if self.current_token.token_type == TokenType.asign_token:
-            location = self.current_token.location  #todo ver si ponder el location del identif o el del =
+            location = self.current_token.location
             self._advance()
             value = self._parse_expr(scope)
             return AsignNode(identifier= name_var, value= value, location=location, scope=scope)
-        else:
-            raise Exception #TODO:
+        else: #todo revisar
+            self.parser_error.sintax_exception(self.current_token, 'se necesita un =')
+            
         
 
     def _parse_goto(self, scope: Scope) -> ASTNode:
-        location = self.current_token.location  #todo ver si ponder el location del goto o el del identif
+        location = self.current_token.location  
         self._advance()
         if self.current_token.token_type == TokenType.identifier_token:
             goto_node = GoToNode(self.current_token.value, location=location, scope=scope)
             self._advance()
             return  goto_node
-        else:
-            raise Exception #TODO:
+        else: #TODO:revisar
+            self.parser_error.sintax_exception(self.current_token, 'se necesita un identificador') 
         
     def _parse_if(self, scope: Scope) -> ASTNode:
         location = self.current_token.location
         self._advance()
         condition = self._parse_expr(scope)
+
         if self.current_token.token_type == TokenType.goto_token:
             goto_node = self._parse_goto(scope)
             return ConditionalNode(condition, goto_node, location, scope)
         
-        elif self.current_token.token_type == TokenType.two_points_token:
-            self._advance()
+        else:
             if_body = self._parse_if_body(scope)
             return ConditionalNode(condition, if_body, location, scope)
         
-        else:
-            raise Exception #TODO:
-     
     def _parse_action(self, scope: Scope) -> ASTNode:
         return self._parse_method(ActionNode, scope)
     
@@ -152,12 +159,12 @@ class Parser:
             if self.current_token.token_type == TokenType.close_parentesis_token:
                 self._advance()
                 return node_type(identifier, params, location, scope)
-            else: 
-               raise Exception #todo
-        else: 
-           raise Exception #todo
+            else: #todo revisar
+               self.parser_error.sintax_exception(self.current_token, 'se necesita un )')
+        else: #todo revisar
+           self.parser_error.sintax_exception(self.current_token, 'se necesita un (')
     
-    def _parse_if_body(self, scope_parent: Scope) -> ASTNode: #TODO: revisar y agregar los nuevos tokenType
+    def _parse_if_body(self, scope_parent: Scope) -> ASTNode: #TODO: revisar
             while self.current_token.token_type == TokenType.end_exp_token:
                 self._advance()
 
@@ -168,10 +175,10 @@ class Parser:
                 if self.current_token.token_type == TokenType.close_corchete_token:
                     self._advance()
                     return body_node
-                else: 
-                   raise Exception #todo
-            else: 
-               raise Exception #todo
+                else: #todo revisar
+                   self.parser_error.sintax_exception(self.current_token, 'se necesita un }') 
+            else: #todo revisar
+               self.parser_error.sintax_exception(self.current_token, 'se necesita un if body')
 
     def _parse_params(self, scope: Scope) -> list[ASTNode]:
         params = []
@@ -270,9 +277,37 @@ class Parser:
             if self.current_token.token_type == TokenType.close_parentesis_token:
                 self._advance()
                 return expression
-            raise Exception #todo
+            self.parser_error.sintax_exception(self.current_token, 'se necesita un )') #todo revisar
         
-        else:
-            raise Exception #todo
+        else: #todo revisar
+            self.parser_error.sintax_exception(self.current_token, 'value expression')
 
         
+    def _verify_head(self, header: HeaderNode):
+        # verificar que el primer atributo de la cabecera se Creature
+        if type(header.instructions[0]) != HeaderCreatureNode:
+            self.parser_error.header_sintax_exception(header.instructions[0].location,
+             f"el atributo 'Creature' no se encuentra al principio de la cabecera")
+            
+        code_header_types = self.header_nodes.fromkeys(self.header_nodes, False)
+        for i in header.instructions:
+            for j in self.header_nodes.keys():
+                if self.header_nodes[j][0] == type(i):
+                    atribute = j
+                
+                    #verificar que no hayan atributos repetidos
+                    if code_header_types[j] == True:
+                        self.parser_error.header_sintax_exception(i.location,
+                            f"el atributo '{atribute}' de la cabecera se encuentra repetido")
+                    else:
+                        code_header_types[j] = True
+                        break
+        
+        #verificar que esten todos los atributos necesarios en la cabecera
+        for k, v in code_header_types.items():
+            if not v:
+                self.parser_error.header_sintax_exception(self.current_token.location,
+                                f"el atributo '{k}' no se encuentra en la cabecera")
+            
+            
+            

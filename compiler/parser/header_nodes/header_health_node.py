@@ -1,6 +1,7 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
 from compiler.parser.scope import Scope
+from compiler.parser.semantic_types import SemanticTypes
 
 class HeaderHealthNode(ASTNode):
     def __init__(self, value, location: Location, scope: Scope):
@@ -9,11 +10,10 @@ class HeaderHealthNode(ASTNode):
         self.scope = scope
     
     def check_semantic(self):
-        pass
+        self.scope.add_data("health", [set(SemanticTypes.int_type), None])    
     
     def check_scope(self):
-        pass
+        self.scope.add_data("health", [set(), None])
     
     def evaluate(self):
-        #TODO: Llenar alguna especie de context o ambito
-        return super().evaluate()
+        self.scope.add_data("health", [set(), int(self.value)])

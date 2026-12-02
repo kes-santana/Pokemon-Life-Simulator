@@ -1,6 +1,7 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
 from compiler.parser.scope import Scope
+from compiler.parser.semantic_types import SemanticTypes
 
 class NotExpressionNode(ASTNode):
     def __init__(self, value: ASTNode, location: Location, scope: Scope):
@@ -9,8 +10,14 @@ class NotExpressionNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        pass
+        self.value.check_semantic()
+        return {SemanticTypes.int_type}
+
     def check_scope(self):
-        pass
+        return self.value.check_scope()
+    
     def evaluate(self):
-        pass
+        if not self.value.evaluate():
+            return 1
+        else:
+            return 0

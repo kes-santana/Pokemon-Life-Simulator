@@ -11,10 +11,11 @@ class AsignNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        pass
+        value_type = self.value.check_semantic()
+        self.scope.add_data(self.identifier, [set(value_type), None])
     
     def check_scope(self):
-        pass
+        self.scope.add_data(self.identifier, [set(), None])
     
     def evaluate(self):
-        pass
+        self.scope.add_data(self.identifier, [set(), self.value.evaluate()])

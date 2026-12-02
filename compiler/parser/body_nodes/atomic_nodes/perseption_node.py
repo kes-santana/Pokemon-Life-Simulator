@@ -1,5 +1,6 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
+from compiler.parser.parser_error import ParserError
 from compiler.parser.scope import Scope
 
 
@@ -10,8 +11,14 @@ class PerceptionNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        pass
+        return self.scope.get_data(self.identifier)[0]
+    
     def check_scope(self):
-        pass
+        perception = self.scope.get_data(self.identifier)
+        if perception == None:
+            error = ParserError()
+            error.semantic_exception(self.location, f"la percepción '{perception}' no está definida")
+        
+    
     def evaluate(self):
-        pass
+        return self.scope.get_data(self.identifier)[1]

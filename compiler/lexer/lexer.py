@@ -58,7 +58,6 @@ class Lexer:
         while self.current_index < len(line) and line[self.current_index].isspace():
             self._advance()
 
-        # todo ver si aqui loq se deberia hacer es lanzar except
         if self.current_index >= len(line):
             return
 
@@ -116,7 +115,7 @@ class Lexer:
                         continue
 
                 # ver si es un label
-                if c == ":" and word != "": #and self.current_index - len(word) == 1:
+                if c == ":" and word != "": 
                     self._emit(word, TokenType.label_token, word_start)
                     self._advance()
                     word = ""
@@ -168,7 +167,7 @@ class Lexer:
             self.current_line += 1
 
         
-        return self.tokens.append(MyToken('$', TokenType.end_code, Location(self.current_line, 1)))
+        return self.tokens.append(MyToken('$', TokenType.end_code_token, Location(self.current_line, 1)))
 
 
 if __name__ == "__main__":

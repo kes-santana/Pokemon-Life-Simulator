@@ -9,10 +9,12 @@ class HeaderNode(ASTNode):
         self.scope = scope
         
     def check_semantic(self):
-        pass
+        for i in self.instructions:
+            i.check_semantic()
     
     def check_scope(self):
-        pass
+        for i in self.instructions:
+            i.check_scope
 
     def evaluate(self):
         for i in self.instructions:

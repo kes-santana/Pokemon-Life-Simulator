@@ -12,10 +12,12 @@ class ConditionalNode(ASTNode):
         self.scope = scope
     
     def check_semantic(self):
-        return super().check_semantic()
+        self.condition.check_semantic()
+        self.body.check_semantic()
     
     def check_scope(self):
-        return super().check_scope()
+        self.condition.check_scope()
+        self.body.check_scope()
     
     def evaluate(self):
         if self.condition.evaluate():

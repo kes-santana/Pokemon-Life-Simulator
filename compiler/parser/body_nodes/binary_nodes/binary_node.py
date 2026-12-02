@@ -10,3 +10,7 @@ class BinaryNode(ASTNode, ABC):
         self.left = left
         self.right = right
         self.scope = scope
+
+    def check_scope(self):
+        self.left.check_scope()
+        self.right.check_scope()

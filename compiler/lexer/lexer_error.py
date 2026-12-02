@@ -13,4 +13,4 @@ class LexerError(Exception):
 
     def raise_lexer_exception(self, last_token: MyToken | None, word: str, line: int, column: int) -> None:
         anterior = f"despues de {last_token.value}" if last_token is not None else ""
-        raise LexerError(f"Error: caracter no valido '{word}' {anterior} [{line}, {column}]")
+        raise LexerError(f"Lexer error: caracter no valido '{word}' {anterior} is found at [{line}, {column}]")

@@ -65,6 +65,5 @@ class TokenType(Enum):
     # others
     hashtag_token = 'hashtag_token'
     coma_token = 'coma_token'
-    two_points_token = 'two_points_token'
     end_exp_token = 'end_exp_token'
-    end_code = 'end_code'
+    end_code_token = 'end_code_token'
