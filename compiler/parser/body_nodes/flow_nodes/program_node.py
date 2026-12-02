@@ -11,12 +11,14 @@ class ProgramNode(ASTNode):
         self.scope = scope
     
     def check_semantic(self):
-        pass
+        self.head_node.check_semantic()
+        self.body_node.check_semantic()
     
     def check_scope(self):
-        pass
+        self.head_node.check_scope()
+        self.body_node.check_scope()
 
     def evaluate(self):
         head= self.head_node.evaluate()
         body= self.body_node.evaluate()
-        return head, body
+        # return head, body

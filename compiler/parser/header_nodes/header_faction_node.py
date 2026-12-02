@@ -1,6 +1,7 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
 from compiler.parser.scope import Scope
+from compiler.parser.semantic_types import SemanticTypes
 
 class HeaderFactionNode(ASTNode):
     def __init__(self, value, location: Location, scope: Scope):
@@ -9,11 +10,10 @@ class HeaderFactionNode(ASTNode):
         self.scope = scope
     
     def check_semantic(self):
-        pass
+        self.scope.add_data("faction", [set(SemanticTypes.str_type), None])    
     
     def check_scope(self):
-        pass
-    
-    def evaluate(self):
-        #TODO: Llenar alguna especie de context o ambito
-        return super().evaluate()
+        self.scope.add_data("faction", [set(), None])
+        
+    def evaluate(self): 
+        self.scope.add_data("faction", [set(), self.value])

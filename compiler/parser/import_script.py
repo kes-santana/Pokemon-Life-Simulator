@@ -26,7 +26,7 @@ from compiler.parser.body_nodes.binary_nodes.comparation_nodes.diference_node im
 from compiler.parser.body_nodes.binary_nodes.comparation_nodes.equal_node import EqualNode
 from compiler.parser.body_nodes.binary_nodes.comparation_nodes.great_equal_node import GreatEqualNode
 from compiler.parser.body_nodes.binary_nodes.comparation_nodes.great_node import GreatNode
-from compiler.parser.body_nodes.binary_nodes.comparation_nodes.less_equal import LessEqualNode
+from compiler.parser.body_nodes.binary_nodes.comparation_nodes.less_equal_node import LessEqualNode
 from compiler.parser.body_nodes.binary_nodes.comparation_nodes.less_node import LessNode
 from compiler.parser.body_nodes.binary_nodes.math_nodes.div_node import DivNode
 from compiler.parser.body_nodes.binary_nodes.math_nodes.minus_node import MinusNode

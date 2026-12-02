@@ -1,6 +1,7 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
 from compiler.parser.scope import Scope
+from compiler.parser.semantic_types import SemanticTypes
 
 
 class ConstantNode(ASTNode):
@@ -10,8 +11,10 @@ class ConstantNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        pass
+        return {SemanticTypes.int_type}
+    
     def check_scope(self):
-        pass
+        return super().check_scope()
+    
     def evaluate(self):
-        pass
+        return self.scope.get_data(self.value, is_const=True)

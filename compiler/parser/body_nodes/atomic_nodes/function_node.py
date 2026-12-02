@@ -1,5 +1,7 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
+from compiler.parser.instinct_method import InstinctMethod
+from compiler.parser.parser_error import ParserError
 from compiler.parser.scope import Scope
 
 
@@ -11,8 +13,25 @@ class FunctionNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        pass
+        function: InstinctMethod = self.scope.get_data(self.identifier, is_method=True)
+        if function.count_of_params == len(self.params):
+            for param in self.params:
+                param.check_semantic()
+            return self.scope.get_data(self.identifier, is_method=True).return_type
+        else:
+            error = ParserError()
+            error.semantic_exception(self.location, f"la función {self.identifier} debe recibir \
+                        {function.count_of_params} pero solo se le han pasado {len(self.params)}")
+    
     def check_scope(self):
-        pass
+        function: InstinctMethod = self.scope.get_data(self.identifier, is_method=True)
+        if not function:
+            error = ParserError()
+            error.semantic_exception(self.location, f"la función {self.identifier} no está definida")
+        
+        for param in self.params:
+            param.check_scope()
+
+
     def evaluate(self):
         pass

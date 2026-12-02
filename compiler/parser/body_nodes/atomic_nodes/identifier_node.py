@@ -1,8 +1,8 @@
 from compiler.lexer.location import Location
 from compiler.parser.ast_node import ASTNode
+from compiler.parser.parser_error import ParserError
 from compiler.parser.scope import Scope
 
-#todo
 class IdentifierNode(ASTNode):
     def __init__(self, identifier: str, location: Location, scope: Scope):
         super().__init__(location)
@@ -11,8 +11,13 @@ class IdentifierNode(ASTNode):
 
 
     def check_semantic(self):
-        pass
+        return self.scope.get_data(self.identifier)[0]
+
     def check_scope(self):
-        pass
+        variable = self.scope.get_data(self.identifier)
+        if variable == None:
+            error = ParserError()
+            error.semantic_exception(self.location, f"el identificador '{variable}' no está definido")
+        
     def evaluate(self):
-        pass
+        return self.scope.get_data(self.identifier)[1]
