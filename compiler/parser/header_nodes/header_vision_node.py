@@ -10,10 +10,10 @@ class HeaderVisionNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        self.scope.add_data("vision", [set(SemanticTypes.int_type), None])    
+        self.scope.add_var_and_percep_type("vision", set(SemanticTypes.int_type))    
     
     def check_scope(self):
-        self.scope.add_data("vision", [set(), None])
-    
-    def evaluate(self):
-        self.scope.add_data("vision", [set(), int(self.value)])
+        self.scope.add_var_and_percep_type("vision", set())
+
+    def evaluate(self): 
+        self.scope.add_var_and_percep_value("vision", int(self.value))

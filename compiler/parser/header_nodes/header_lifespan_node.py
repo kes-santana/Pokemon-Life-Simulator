@@ -10,10 +10,10 @@ class HeaderLifespanNode(ASTNode):
         self.scope = scope
         
     def check_semantic(self):
-        self.scope.add_data("lifespan", [set(SemanticTypes.int_type), None])    
+        self.scope.add_var_and_percep_type("lifespan", set(SemanticTypes.int_type))    
     
     def check_scope(self):
-        self.scope.add_data("lifespan", [set(), None])
-    
-    def evaluate(self):
-        self.scope.add_data("lifespan", [set(), int(self.value)])
+        self.scope.add_var_and_percep_type("lifespan", set())
+
+    def evaluate(self): 
+        self.scope.add_var_and_percep_value("lifespan", int(self.value))

@@ -10,10 +10,10 @@ class HeaderCreatureNode(ASTNode):
         self.scope = scope
 
     def check_semantic(self):
-        self.scope.add_data("specie", [set(SemanticTypes.str_type), None])    
+        self.scope.add_var_and_percep_type("specie", set(SemanticTypes.str_type))    
     
     def check_scope(self):
-        self.scope.add_data("specie", [set(), None])
+        self.scope.add_var_and_percep_type("specie", set())
 
     def evaluate(self): 
-        self.scope.add_data("specie", [set(), self.value])
+        self.scope.add_var_and_percep_value("specie", self.value)

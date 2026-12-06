@@ -10,10 +10,10 @@ class HeaderFactionNode(ASTNode):
         self.scope = scope
     
     def check_semantic(self):
-        self.scope.add_data("faction", [set(SemanticTypes.str_type), None])    
+        self.scope.add_var_and_percep_type("faction", set(SemanticTypes.str_type))    
     
     def check_scope(self):
-        self.scope.add_data("faction", [set(), None])
-        
+        self.scope.add_var_and_percep_type("faction", set())
+
     def evaluate(self): 
-        self.scope.add_data("faction", [set(), self.value])
+        self.scope.add_var_and_percep_value("faction", self.value)

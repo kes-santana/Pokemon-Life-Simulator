@@ -10,8 +10,9 @@ class PerceptionNode(ASTNode):
         self.identifier = identifier
         self.scope = scope
 
+
     def check_semantic(self):
-        return self.scope.get_data(self.identifier)[0]
+        return self.scope.get_data(self.identifier)
     
     def check_scope(self):
         perception = self.scope.get_data(self.identifier)
@@ -21,4 +22,4 @@ class PerceptionNode(ASTNode):
         
     
     def evaluate(self):
-        return self.scope.get_data(self.identifier)[1]
+        return self.scope.get_data(self.identifier, is_var_value=True)

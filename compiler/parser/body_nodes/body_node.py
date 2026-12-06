@@ -18,18 +18,36 @@ class BodyNode(ASTNode):
             i.check_scope()
     
     def evaluate(self):
-        for i in self.instructions:
-            global_scope = self.scope.get_global_scope()
-            if global_scope is self:
-                if self.scope.jump:
-                    self.scope.jump = False
+        i = 0 #self.scope.jump_instruction if self.scope.jump_instruction != None else 0
+        while i < self.instructions: # todo agregar al final de cada body un end_bodyNode para evitar q el action sea la ultima innstruc y que el goto no se modifique
+            if self.scope.jump:
+                self.scope.jump = False
+                if self.scope.jump_instruction == None:
+                    return
+                else:
                     i = self.scope.jump_instruction
+                    self.scope.jump_instruction = None
+                    continue
             
-            i.evaluate()
-            if type(i) == ActionNode and i.identifier != "say":
-                global_scope.jump = True
-                global_scope.jump_instruction = i + 1
+            self.instructions[i].evaluate()
+            if self.scope.action_break:
+                self.scope.action_break = False
+                self.scope.jump_instruction = i + 1 # el jump se setea desde el actionNode
                 return
+            i += 1
+            
+        # for i in self.instructions:
+        #     global_scope = self.scope.get_global_scope()
+        #     if global_scope is self:
+        #         if self.scope.jump:
+        #             self.scope.jump = False
+        #             i = self.scope.jump_instruction
+            
+        #     i.evaluate()
+        #     if type(i) == ActionNode and i.identifier != "say":
+        #         global_scope.jump = True
+        #         global_scope.jump_instruction = i + 1
+        #         return
             
             # label1
             # code...

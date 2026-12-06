@@ -3,6 +3,7 @@ from compiler.parser.ast_node import ASTNode
 from compiler.parser.instinct_method import InstinctMethod
 from compiler.parser.parser_error import ParserError
 from compiler.parser.scope import Scope
+from context import Context
 
 
 class FunctionNode(ASTNode):
@@ -33,5 +34,9 @@ class FunctionNode(ASTNode):
             param.check_scope()
 
 
-    def evaluate(self):
-        pass
+    def evaluate(self, creature_id: int):
+        func_params = []
+        for param in self.params:
+            func_params.append(param.evaluate())
+        context = Context()
+        context.methods[self.identifier](creature_id, func_params)

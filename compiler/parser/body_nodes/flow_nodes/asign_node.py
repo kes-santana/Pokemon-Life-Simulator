@@ -12,10 +12,10 @@ class AsignNode(ASTNode):
 
     def check_semantic(self):
         value_type = self.value.check_semantic()
-        self.scope.add_data(self.identifier, [set(value_type), None])
+        self.scope.add_var_and_percep_type(self.identifier, set(value_type))    
     
     def check_scope(self):
-        self.scope.add_data(self.identifier, [set(), None])
-    
-    def evaluate(self):
-        self.scope.add_data(self.identifier, [set(), self.value.evaluate()])
+        self.scope.add_var_and_percep_type(self.identifier, set())
+
+    def evaluate(self): 
+        self.scope.add_var_and_percep_value(self.identifier, self.value.evaluate())

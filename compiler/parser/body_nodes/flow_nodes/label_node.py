@@ -16,7 +16,7 @@ class LabelNode(ASTNode):
         return {SemanticTypes.label_type}
     
     def check_scope(self):
-        if self.scope.get_data(self.identifier, is_label=True):
+        if self.scope.get_data(self.identifier, is_label=True) != None:
             error = ParserError()
             error.semantic_exception(self.location, f"el label {self.identifier} está definido más de una vez")
         else:

@@ -10,10 +10,10 @@ class HeaderHealthNode(ASTNode):
         self.scope = scope
     
     def check_semantic(self):
-        self.scope.add_data("health", [set(SemanticTypes.int_type), None])    
+        self.scope.add_var_and_percep_type("health", set(SemanticTypes.int_type))    
     
     def check_scope(self):
-        self.scope.add_data("health", [set(), None])
-    
-    def evaluate(self):
-        self.scope.add_data("health", [set(), int(self.value)])
+        self.scope.add_var_and_percep_type("health", set())
+
+    def evaluate(self): 
+        self.scope.add_var_and_percep_value("health", int(self.value))

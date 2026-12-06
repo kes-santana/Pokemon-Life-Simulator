@@ -20,10 +20,14 @@ class GoToNode(ASTNode):
             error.semantic_exception(self.location, f"el label {self.identifier} no está definido")
         
     def evaluate(self):
-        global_scope = self.scope.get_global_scope()
-        global_scope.jump = True
-        jump_instruction = self.scope.get_data(self.identifier, is_label=True)
-        global_scope.jump_instruction = jump_instruction
-        return
+        self.scope.set_jump_available(self.identifier)
+
+
+
+        # global_scope = self.scope.get_global_scope()
+        # global_scope.jump = True
+        # jump_instruction = self.scope.get_data(self.identifier, is_label=True)
+        # global_scope.jump_instruction = jump_instruction
+        # return
 
         
